@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}building-list-page{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2>建築一覧</h2>
+
+    <div class="buildings-grid">
+        {% for b in buildings %}
+            <div class="building-card" style="background-image: url('{{ b.image.url }}')">
+                
+                <!-- 左側：建築の画像 -->
+                <div class="building-image">
+                    <img src="{{ b.image.url }}" alt="{{ b.name }}">
+                </div>
+
+                <!-- 右側：情報コンテンツ -->
+                <div class="building-info">
+                    <!-- 建築名称 -->
+                    <h3 class="building-title">{{ b.name }}</h3>
+
+                    <!-- 建築家名 -->
+                    {% if b.architect %}
+                        <p class="architect">設計者：{{ b.architect }}</p>
+                    {% endif %}
+
+                    <!-- 投稿日 -->
+                    <p class="posted-date">投稿日：{{ b.created_at|date:"Y-m-d" }}</p>
+
+                    <!-- 建築説明文 (表示したい場合) -->
+                    {% if b.description %}
+                        <div class="description">
+                            {{ b.description|linebreaks }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

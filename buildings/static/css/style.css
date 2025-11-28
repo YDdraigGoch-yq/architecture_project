@@ -1,0 +1,524 @@
+/* ====== 全体 ====== */
+body {
+    margin: 0;
+    padding: 0;
+    background: #fafafa;
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    color: #222;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ====== フッター ====== */
+.site-footer {
+    background: linear-gradient(135deg, #4a4a4a 0%, #2c2c2c 100%);
+    color: #e0e0e0;
+    padding: 5px 10px;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-links h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    color: #b0b0b0;
+    transition: color 0.3s ease;
+    text-decoration: none; 
+}
+
+.social-links a:hover {
+    color: #ffffff;
+}
+
+.site-logo {
+    width: 50px;
+    height: auto;
+    margin-right: 8px;
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.social-links a:hover .site-logo {
+    filter: grayscale(0%);
+}
+
+.footer-copyright {
+    text-align: left;
+    min-width: 150px;
+}
+
+.footer-copyright h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.footer-copyright p {
+    font-size: 14px;
+    margin: 5px 0;
+    color: #cccccc;
+}
+
+
+
+/* ====== ナビゲーション ====== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 28px 30px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #eee;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+nav a {
+    font-size: 15px;
+    padding: 20px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    opacity: 0.6;
+}
+
+body {
+    margin-top: 86px;
+}
+
+
+/* ====== タイトル ====== */
+.site-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-right: 60px;
+    letter-spacing: 0.5px;
+}
+
+
+
+/* ====== ページコンテイナー ====== */
+.container {
+    width: 92%;
+    max-width: 1500px;
+    margin: 40px auto;
+}
+
+.center-text {
+    text-align: center;
+}
+
+form {
+    display: inline-block;
+    text-align: left;
+    margin-top: 20px;
+}
+
+button {
+    display: block;
+    margin: 10px auto 0 auto;
+}
+
+.full-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    flex-direction: column;
+    text-align: center;
+    padding-top: 86px;
+}
+
+
+/* ====== 大見出し ====== */
+h2 {
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+
+
+/* ====== ホームページの建築投稿 ====== */
+.home-page .buildings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.home-page .building-card {
+    background: white;
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.06);
+    transition: 0.25s;
+}
+
+.home-page .building-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+}
+
+.home-page .building-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.home-page .building-card:hover img {
+    transform: scale(1.03);
+}
+
+.home-page .building-card .info {
+    padding: 15px;
+}
+
+.home-page .building-card .title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+}
+
+.home-page .building-card .architect {
+    font-size: 14px;
+    color: #666;
+}
+
+
+
+/* ====== 建築一覧ページ用のグリッドスタイル ====== */
+    .building-list-page .buildings-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 80px;
+    }
+
+    .building-list-page .building-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 18px rgba(0,0,0,0.06);
+        transition: 0.25s;
+        display: flex;
+        align-items: stretch;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .building-list-page .building-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+            to right,
+            rgba(255,255,255,0.7) 40%,
+            rgba(255,255,255,0.9) 70%,
+            rgba(255,255,255,0.9) 100%
+        );
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .building-list-page .building-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+        transform: scale(1.01);
+    }
+
+    /* ====== 左側画像エリア ====== */
+    .building-list-page .building-image {
+        width: 40%;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center; 
+        justify-content: center;
+        background: transparent;
+        z-index: 2;
+    }
+
+    .building-list-page .building-image img {
+        border-radius: 8px;
+        max-width: 93%;
+        max-height: 93%;
+        height: auto;
+        object-fit: contain;
+        transition: 0.3s;
+        display: block;
+        z-index: 3;
+        
+        mask-image: radial-gradient(
+            ellipse 80% 70% at center,
+            rgba(0,0,0,1) 60%,      /* 中央区域完全显示 */
+            rgba(0,0,0,0.7) 83%,    /* 边缘区域开始透明 */
+            rgba(0,0,0,0) 100%      /* 四周完全透明 */
+        );
+        -webkit-mask-image: radial-gradient(
+            ellipse 80% 70% at center,
+            rgba(0,0,0,1) 60%,
+            rgba(0,0,0,0.7) 83%,
+            rgba(0,0,0,0) 100%
+        );
+    }
+
+    .building-list-page .building-card:hover .building-image img {
+        transform: scale(1.01);
+    }
+
+    /* ====== 右側情報エリア ====== */
+    .building-list-page .building-info {
+        width: 60%;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: transparent; /* 移除 #fafafa，让背景图透出来 */
+        min-height: 300px;
+        position: relative;
+        z-index: 2; /* 确保文字在遮罩之上 */
+    }
+
+    /* ====== 建築名称 ====== */
+    .building-list-page .building-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 10px 0;
+        color: #111;
+    }
+
+    /* ====== 建築家 ====== */
+    .building-list-page .architect {
+        font-size: 14px;
+        color: #555;
+        margin: 0 0 10px 0;
+    }
+
+    /* ====== 投稿日 ====== */
+    .building-list-page .posted-date {
+        font-size: 12px;
+        color: #999;
+        margin: 0 0 15px 0;
+    }
+
+    /* ====== 建築説明文 ====== */
+    .building-list-page .description {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #333;
+        margin-top: 15px;
+        flex-grow: 1;                    /* ====== 説明がある場合、残りのスペースを占めるように ====== */
+    }
+
+
+
+/* ====== 建築家一覧ページ ====== */
+.architect-list-page .architects-grid {
+    display: grid;
+    grid-template-columns: 1fr;           /* ====== 1列、各カードが1行全体を占めるように ====== */
+    row-gap: 80px;
+}
+
+/* ====== 新しいカードスタイル：左右分割 ====== */
+.architect-list-page .architect-card-wide {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.06);
+    transition: 0.25s;
+    display: flex;                          /* ====== Flexbox レイアウトを有効化 ====== */
+    align-items: stretch;                   /* ====== 子要素の高さを揃える ====== */
+}
+
+.architect-list-page .architect-card-wide:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+}
+
+
+/* ====== 左側肖像エリア ====== */
+.architect-list-page .architect-portrait-container {
+    width: 30%;                          /* ====== 肖像エリアは30%の幅 ====== */
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.architect-list-page .architect-portrait-img {
+    width: 100%;
+    height: 100%;
+    max-width: 280px;                    /* ====== 最大幅を制限 ====== */
+    max-height: 365px;                   /* ====== 最大高を制限 ====== */
+    object-fit: cover;
+    border-radius: 8px;                  /* ====== 角丸 ====== */
+    transition: 0.3s;
+    background: #dbd4ca;
+}
+
+.architect-list-page .architect-portrait-placeholder {
+    width: 150px;                        /* ====== 画像の最大幅と一致 ====== */
+    height: 150px;                       /* ====== 画像の最大高と一致 ====== */
+    background: #eee;
+    border-radius: 8px;                  /* ====== 角丸 ====== */
+}
+
+.architect-list-page .architect-card-wide:hover .architect-portrait-img {
+    transform: scale(1.15);
+}
+
+/* ====== 右側情報エリア ====== */
+.architect-list-page .architect-info {
+    width: 70%;                          /* ====== 情報エリアは70%の幅 ====== */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;             /* ====== 内容を垂直方向に中央揃え  ======*/
+    background: #fafafa;               /* ====== オプション：右側に薄い背景色を付けて、左側肖像と明確に区別 ====== */
+    
+}
+
+/* ====== 建築家名 ====== */
+.architect-list-page .architect-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    color: #2c3e50;
+    letter-spacing: 0.5px;
+}
+
+/* ====== 建築家紹介 ====== */
+.architect-list-page .architect-biography {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+    margin: 0;
+    margin-top: 15px;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+
+
+/* ====== アップロード ====== */
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 400px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+form input, form textarea, form select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 18px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    background: #111;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #333;
+}
+
+
+
+/* ====== 建築家一覧 - レスポンシブデザイン ====== */
+@media screen and (max-width: 768px) {
+   .footer-content {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .footer-links,
+    .footer-copyright {
+        text-align: center;
+    }
+
+    .footer-copyright {
+        text-align: center;
+        order: -1;
+        margin-bottom: 20px;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .architect-list-page .architect-card-wide {
+        flex-direction: column; /* 小さな画面では上下レイアウトに */
+        margin: 0 10px; /* 小さな画面の余白を少し小さく */
+    }
+
+    .architect-list-page .architect-portrait-container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .architect-list-page .architect-info {
+        width: 100%;
+        padding: 20px;
+        background: white; /* 背景色を解除し、一貫性を保つ */
+    }
+
+    .architect-list-page .architect-portrait-img,
+    .architect-list-page .architect-portrait-placeholder {
+        max-width: 120px; /* 小画面で画像を小さく */
+        max-height: 120px;
+    }
+}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2>最新の投稿</h2>
+
+    <div class="buildings-grid">
+        {% for b in buildings %}
+                <div class="building-card">
+                    <img src="{{ b.image.url }}" alt="{{ b.name }}">
+                    <div class="info">
+                        <p class="title">{{ b.name }}</p>
+                        <p class="architect">{{ b.architect.name }}</p>
+                    </div>
+                </div>
+            <a>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

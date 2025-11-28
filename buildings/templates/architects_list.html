@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}architect-list-page{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2 class="center-text">建築家一覧</h2>
+
+    <div class="architects-grid">
+        {% for a in architects %}
+            <div class="architect-card-wide">
+
+                <!-- 左側：建築家の肖像 -->
+                <div class="architect-portrait-container">
+                    {% if a.portrait %}
+                        <img src="{{ a.portrait.url }}" alt="{{ a.name }}" class="architect-portrait-img">
+                    {% else %}
+                        <div class="architect-portrait-placeholder"></div>
+                    {% endif %}
+                </div>
+
+                <!-- 右側：情報コンテンツ -->
+                <div class="architect-info">
+                    <h3 class="architect-name">{{ a.name }}</h3>
+                    {% if a.biography %}
+                        <div class="architect-biography">
+                            {{ a.biography|linebreaks }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
